@@ -17,7 +17,7 @@ export default {async fetch(req){
   if(req.method!=='PUT')return reply({error:'Method not allowed'},405);
   const bytes=await req.arrayBuffer();if(bytes.byteLength>1500000)return reply({error:'Too large'},413);
   const {revision,books}=JSON.parse(new TextDecoder().decode(bytes));
-  if(!Number.isInteger(revision)||!Array.isArray(books)||books.length>3000||books.some(b=>!b||typeof b.id!=='string'||typeof b.title!=='string'||!b.title.trim()||typeof b.author!=='string'||!['owned','wish'].includes(b.collection))||new Set(books.map(b=>b.id)).size!==books.length)return reply({error:'Invalid catalogue'},400);
+  if(!Number.isInteger(revision)||!Array.isArray(books)||books.length>3000||books.some(b=>!b||typeof b.id!=='string'||typeof b.title!=='string'||!b.title.trim()||typeof b.author!=='string'||!['owned','wish','suggestion'].includes(b.collection))||new Set(books.map(b=>b.id)).size!==books.length)return reply({error:'Invalid catalogue'},400);
   const {rows}=await pool.query('UPDATE library_state SET books=$1::jsonb,revision=revision+1 WHERE id=1 AND revision=$2 RETURNING revision',[JSON.stringify(books),revision]);
   return rows.length?reply(rows[0]):reply({error:'Conflict'},409);
  }catch(e){return reply({error:'Service temporairement indisponible'},503);}
