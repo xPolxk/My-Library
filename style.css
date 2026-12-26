@@ -20,3 +20,18 @@ dialog{background:color-mix(in srgb,var(--paper) 91%,transparent);color:inherit;
 .cover span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
 @media(max-width:650px){.content:has(#statistics[hidden]) .summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}.content:has(#statistics[hidden]) .metric{justify-content:space-between;padding:7px 10px}}
 .login label{color:#fff4e8}.login-card .logo{line-height:1}.login-card{max-width:100%;min-width:0}.login-card h1{font-size:clamp(36px,12vw,52px)}
+#colors{border-radius:50%;width:32px;height:32px;background:var(--accent);border:4px solid var(--paper);box-shadow:0 0 0 1px var(--line);flex:none}
+#custom{width:55px;height:38px;padding:3px}
+#add,.primary,.active{color:var(--on)}
+:root{--muted:color-mix(in srgb,var(--ink) 77%,var(--paper))}
+:root.dark{--muted:#cccbd1}
+body:before{background:radial-gradient(ellipse at 98% 0%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 65%),linear-gradient(25deg,color-mix(in srgb,var(--accent) 10%,transparent),transparent)}
+.books,.statsgrid{animation:none}
+.book:is(.list *,.compact *),.toolbar,.metric,.statbox{backdrop-filter:none}
+.book{content-visibility:auto;contain-intrinsic-size:auto 332px}
+.list .book{contain-intrinsic-size:auto 96px}.compact .book{contain-intrinsic-size:auto 44px}
+button,input,textarea,select,.cover{transition:transform .19s cubic-bezier(.2,.75,.3,1),background-color .2s,border-color .2s,color .2s}
+nav button.active svg{transform:translateY(-1px) scale(1.08)}nav svg{transition:transform .24s ease-out}
+@media(hover:none){.book:hover .cover{transform:none}}
+@media(max-width:380px){header{gap:7px}header b{font-size:21px}}
+@media(prefers-reduced-motion:reduce){#night:before{transition:none}}

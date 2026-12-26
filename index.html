@@ -7,9 +7,9 @@
 <button id="add" aria-label="Ajouter un livre">+</button>
 <button data-tab="suggestion"><i></i>Découvrir<b id="navSuggestion"></b></button>
 <button data-tab="stats"><i></i>Stats</button></nav>
-<main class="content"><header><b>My Library</b><button aria-label="Mode sombre" id="night"></button><button id="options" aria-label="Réglages">☰</button></header>
+<main class="content"><header><b>My Library</b><button id="colors" aria-label="Changer de couleur"></button><button aria-label="Mode sombre" id="night"></button><button id="options" aria-label="Réglages">☰</button></header>
 <div class="line"><h1 id="heading"></h1><button id="stars" aria-label="Favoris">☆</button></div><p id="subheading"></p>
-<dialog id="prefs"><button class="close" onclick="this.parentNode.close()">×</button><h2>Préférences</h2><label>Palette<select id="palette"><option>Terracotta</option><option>Olive</option><option>Bordeaux</option><option>Océan</option><option>Lavande</option></select></label>
+<dialog id="prefs"><button class="close" onclick="this.parentNode.close()">×</button><h2>Préférences</h2><label>Palette<select id="palette"><option>Terracotta</option><option>Olive</option><option>Bordeaux</option><option>Océan</option><option>Lavande</option><option>Forêt</option><option>Minuit</option><option>Vieux rose</option><option>Graphite</option><option>Personnalisée</option></select></label><label class="check">Couleur personnalisée<input id="custom" type="color" value="#4879aa"></label>
 <label>Flou du verre<input id="blur" type="range" min="0" max="40" value="22"></label>
 <label class="check"><input type="checkbox" id="motion"> Réduire les animations</label>
 <label>Objectif annuel de livres<input type="number" id="goal" value="30" min="1" max="9999"></label>
