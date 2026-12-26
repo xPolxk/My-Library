@@ -101,22 +101,23 @@ function saveArt(b,url){
 }
 function forget(b){
  sessionArt.delete(b.id)
- try{localStorage.removeItem(thumbKey(b))}catch{}
+ try{localStorage.removeItem(thumbKey(b));localStorage.removeItem(summaryKey(b))}catch{}
 }
-async function matchBook(b,p){
+async function matchBook(b,p,timeout=3800){
  if(cooldown[p]>Date.now())return
  const author=clean(b.author.split(/ et |,/)[0]).split(' ').pop()
  try{
- const results=await lookup(b.isbn||b.title+' '+author,p,3800)
+ const results=await lookup(b.isbn||b.title+' '+author,p,timeout)
  return results.find(x=>same(x,b)||clean(x.title)===clean(b.title)&&clean(x.author).split(' ').includes(author))
  }catch(e){if(e.status===429)cooldown[p]=Date.now()+60000}
 }
-async function enrich(b){
+async function enrich(b,requestTicket){
  if(b.description&&b.cover)return {}
  if(!cache.has(b.id))cache.set(b.id,(async()=>{
  const data={},url=remembered(b)
+ if(readSummary(b)&&!b.description)data.description=readSummary(b)
  if(url&&!b.cover)data.cover=url
- const results=await Promise.all(['google','apple','ol'].map(p=>matchBook(b,p)))
+ const results=await Promise.all(['google','apple','ol'].map(async p=>{const a=await matchBook(b,p,8500);if(a?.description&&key){keepSummary(b,a.description);if(ticket===requestTicket&&editing===b.id&&$('editor').open&&!F('description').value&&!$('lookup').value){F('description').value=a.description;showInfo()}}return a}))
  for(const a of results)if(a)for(const k of ['cover','description','work','pages','isbn','year','edition'])if(a[k]&&!b[k]&&!data[k])data[k]=a[k]
  return data
  })())
@@ -150,7 +151,7 @@ async function resolveArt(t){
  let url=remembered(b)
  if(!url){
  if(!inFlight.has(b.id))inFlight.set(b.id,(async()=>{
- const find=async p=>{const a=await matchBook(b,p);if(!coverURL(a?.cover))throw Error();return a.cover}
+ const find=async p=>{const a=await matchBook(b,p);keepSummary(b,a?.description);if(!coverURL(a?.cover))throw Error();return a.cover}
  try{return await Promise.any([find('google'),find('apple')])}catch{
  if(key&&$('auto').checked)return (await matchBook(b,'ol'))?.cover
  }
@@ -162,22 +163,40 @@ async function resolveArt(t){
  if(t.isConnected)paint(t,url)
  }
 }
+const F=k=>form.elements.namedItem(k)
+function summaryKey(b){return 'ml-summary-1-'+b.id}
+function readSummary(b){
+ try{const [until,text]=JSON.parse(localStorage.getItem(summaryKey(b))||'[]')
+ if(until>Date.now()&&typeof text==='string')return text}catch{}
+ return ''
+}
+function keepSummary(b,text){
+ if(!key||!b.id||!text?.trim()||b.description)return
+ try{localStorage.setItem(summaryKey(b),JSON.stringify([Date.now()+2592000000,text.slice(0,4500)]))}catch{}
+}
 let ticket=0,timer
-function showInfo(){
+F('description').oninput=()=>showInfo()
+function showInfo(loading=false){
 const d=$('detail');d.replaceChildren()
 if(coverURL(F('cover').value))d.append(art(F('cover').value))
-d.append(el('h2','',F('title').value),el('small','',[F('author').value,F('edition').value,F('year').value,F('pages').value&&F('pages').value+' pages'].filter(Boolean).join(' · ')),el('p','',F('description').value||'Résumé indisponible pour cette édition.'))
+d.append(el('h2','',F('title').value),el('small','',[F('author').value,F('edition').value,F('year').value,F('pages').value&&F('pages').value+' pages'].filter(Boolean).join(' · ')),el('p','',F('description').value||(loading?'Recherche du résumé…':'Résumé indisponible pour cette édition.')))
 }
 async function fill(b,manual=false){
 const n=++ticket
-showInfo()
+if(!manual){
+ if(!F('description').value)F('description').value=readSummary(b)
+ if(!F('cover').value)F('cover').value=remembered(b)
+}
+showInfo(true)
 $('coverResult').textContent='Recherche de la notice…'
-let data=manual?{...b}:await enrich(b)
+let data=manual?{...b}:await enrich(b,n)
+if(!manual&&!data.description)cache.delete(b.id)
 if(n!==ticket)return
 if(!data.description&&!F('description').value&&/^\/works\/OL\d+W$/.test(data.work||b.work)){
 try{const x=await json('https://openlibrary.org'+(data.work||b.work)+'.json');data.description=(x.description?.value||x.description||'').slice(0,4500)}catch{}
 }
 if(n!==ticket)return
+if(!manual)keepSummary(b,data.description)
 for(const [k,v] of Object.entries(data))if(F(k)&&v&&(manual||!F(k).value))F(k).value=v
 $('coverResult').textContent='Vérifie l’édition et la pagination avant d’enregistrer. Open Library peut fournir une pagination médiane.'
 showInfo()
