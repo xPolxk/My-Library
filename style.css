@@ -35,3 +35,6 @@ nav button.active svg{transform:translateY(-1px) scale(1.08)}nav svg{transition:
 @media(hover:none){.book:hover .cover{transform:none}}
 @media(max-width:380px){header{gap:7px}header b{font-size:21px}}
 @media(prefers-reduced-motion:reduce){#night:before{transition:none}}
+.resultGroup{grid-column:1/-1;font:600 17px system-ui;letter-spacing:0;border-bottom:1px solid var(--line);padding-bottom:10px;margin:12px 0 0}
+.summaryTitle{font-size:16px;margin:14px 0 4px}
+#matches{max-height:42dvh;overflow:auto}
