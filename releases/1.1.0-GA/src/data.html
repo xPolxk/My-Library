@@ -1,0 +1,49 @@
+<dialog id="dataPanel" aria-labelledby="dataTitle">
+  <div class="dialog-top"><h2 id="dataTitle">Mes données</h2><button class="tool" id="dataClose" aria-label="Fermer" data-icon="close"></button></div>
+  <div class="infoBox"><span class="kicker7" id="storeLabel"></span><h3 id="inventory"></h3><p class="muted" id="storeInfo"></p><p class="muted" id="lastChecked7" hidden></p><button id="refreshData" class="secondary">Synchroniser maintenant</button></div>
+  <div id="resolve" hidden><h3>Deux versions différentes</h3><p>Compare les fiches avant de remplacer la bibliothèque entière.</p>
+   <button id="review7" class="primary wide8">Comparer les fiches</button>
+   <div id="reviewRows7" aria-live="polite"></div><div class="dialog-row"><button id="useServer" class="secondary">Charger la version distante</button><button id="useHere" class="secondary">Garder ma version</button></div></div>
+  <button class="secondary wide8" id="undo7" hidden>Annuler ma dernière modification</button>
+  <button type="button" class="secondary wide8" data-install>Installation</button>
+  <button type="button" class="secondary wide8" id="onlineImages">Couvertures en ligne</button>
+  <button type="button" class="secondary wide8" id="loadJackets">Compléter les images manquantes</button>
+  <div class="lockSettings"><h3>Code PIN</h3><span class="muted" id="lockBadge"></span>
+  <div class="studioFooter"><button class="secondary" id="managePin">Activer le PIN</button><button class="secondary" id="removePin" hidden>Désactiver</button></div></div>
+  <h3>Sauvegardes automatiques</h3>
+  <p class="muted" id="cacheInfo"></p>
+  <p class="muted" id="monthNote7" hidden></p>
+  <button id="snapOpen"  class="secondary wide8">Voir les sauvegardes</button>
+  <details id="prefs8"><summary>Synchroniser mon ambiance</summary>
+   <label class="line8"><input type="checkbox" id="shareStyle8"> Apparence, couleurs, mode nocturne, police, cadres et affichage</label>
+   <label class="line8"><input type="checkbox" id="sharePhotos8"> Synchroniser mes fonds · photos, GIF et vidéos</label>
+   <p class="muted" id="styleState8" role="status"></p><div class="dialog-row"><button id="pullStyle" class="secondary">Récupérer</button><button id="pushStyle" class="secondary">Envoyer mes réglages</button></div>
+  </details>
+  <h3>Importer ou exporter</h3>
+  <p class="muted">Un import JSON remplace le catalogue actuel après confirmation. Les sauvegardes des Bêtas 7 et 8 restent compatibles.</p>
+  <div class="dataButtons"><button id="importData" class="primary">Importer un fichier JSON</button>
+  <input id="importFile" type="file" accept=".json,application/json" hidden>
+  <button id="exportData" class="secondary">Exporter ma sauvegarde</button></div>
+  <div id="confirmImport" hidden><p id="fileInfo"></p><div class="dialog-row"><button id="cancelImport" class="secondary">Annuler</button><button id="applyImport" class="primary mini">Remplacer le catalogue</button></div></div>
+  <div role="status" id="fileAlert"></div>
+  <p class="sourceNote">Le fichier JSON contient tes listes, notes, citations, écoutes et prêts. Conserve-le en lieu sûr et garde tes fonds d’écran séparément.</p>
+</dialog>
+<dialog id="confirm7" aria-labelledby="confirmTitle">
+ <div class="dialog-top"><h2 id="confirmTitle">Confirmer</h2></div>
+ <p id="question7"></p>
+ <div class="dialog-row"><button class="secondary" id="no7" autofocus>Annuler</button><button class="primary mini" id="yes7">Confirmer</button></div>
+</dialog>
+<dialog id="session7" aria-labelledby="sessionTitle"><div class="dialog-top"><h2 id="sessionTitle">Mon espace privé</h2><button class="tool" id="sessionClose" aria-label="Fermer" data-icon="close"></button></div>
+ <p id="sessionInfo"></p><p class="muted">Tes modifications restent dans ton espace privé.</p><button class="primary" id="sessionEnter">Ouvrir la bibliothèque</button></dialog>
+<dialog id="backups8" aria-labelledby="snapHeader"><div class="dialog-top"><h2 id="snapHeader">Sauvegardes</h2><button class="tool" aria-label="Fermer" id="snapClose" data-icon="close"></button></div><p id="snapNote" class="muted"></p><div id="snapList"></div></dialog>
+<dialog id="feature8" aria-labelledby="featureTitle"><div class="dialog-top"><h2 id="featureTitle"></h2><button class="tool" id="featureClose" aria-label="Fermer" data-icon="close"></button></div><div id="featureBody"></div></dialog>
+<dialog id="installPanel" aria-labelledby="installHeader">
+ <div class="dialog-top"><h2 id="installHeader">Installer My Library</h2><button class="tool" id="closeInstall" aria-label="Fermer" data-icon="close"></button></div>
+ <p id="installCaption" role="status"></p>
+ <button class="primary wide8" id="installBtn" type="button" hidden>Installer l’application</button>
+ <div id="installHelp">
+  <p>Sur Android, ouvre le lien privé dans Chrome et connecte-toi. Dans le menu ⋮, choisis « Ajouter à l’écran d’accueil », puis « Installer » si cette option est proposée.</p>
+  <p>Si Chrome refuse l’installation, choisis « Créer un raccourci » pour ouvrir ta bibliothèque dans le navigateur.</p>
+ </div>
+ <div class="infoBox"><span class="kicker7">My Library · 1.1.0 GA</span><p class="muted" id="installCheck" role="status"></p><button class="secondary" id="checkInstall">Vérifier à nouveau</button></div>
+</dialog>

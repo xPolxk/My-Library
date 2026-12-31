@@ -1,0 +1,38 @@
+#app .treeTools .completionToggle{display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:43px;white-space:nowrap;font-weight:600}
+.completionToggle svg,.workWish svg{width:1.16em;height:1.16em;flex:none}
+#app .treeTools .completionToggle[aria-pressed=true]{background:var(--accent);border-color:transparent;color:var(--accent-ink);box-shadow:inset 0 1px #fff3,0 2px 6px #0001}
+.archiveInfo,.worksFoot,.worksHead,.otherWork,.workWish{display:flex;align-items:center;gap:8px}
+.archiveInfo,.worksFoot{flex-wrap:wrap;font-size:.84rem;color:var(--sub);line-height:1.4}
+.archiveInfo{justify-content:space-between;margin:0 6px 12px}
+#app .archiveLink,#app .workWish{border-radius:13px;border:1px solid var(--edge);background:color-mix(in srgb,var(--panel) 34%,transparent);color:var(--ink);font-weight:550;font-size:.84rem;min-height:39px;padding:7px 12px;line-height:1.3}
+#app :is(.workWish,.archiveLink):hover{background:color-mix(in srgb,var(--accent) 15%,transparent);border-color:var(--accent)}
+#app .otherWorks{border-top:1px solid var(--edge);margin:7px 0 4px;padding-top:10px}
+#app .worksHead,.ownedHeading{padding:4px 14px}
+#app .worksHead h3,#app .ownedHeading{color:var(--sub);font:600 .86rem/1.3 MLSans,system-ui;margin:0}
+.worksCount{background:color-mix(in srgb,var(--accent) 16%,transparent);border-radius:99px;color:var(--ink);min-width:24px;padding:3px 8px;font-size:.79rem;text-align:center}
+.otherWork{padding-right:7px;min-width:0}
+#app .otherWork .treeBook{min-width:0;flex:1}
+#app .otherWork .branchTitle{min-width:0;overflow-wrap:anywhere}
+#app .workWish{justify-content:center;flex:none;white-space:nowrap}
+#app .workWish.saved{background:color-mix(in srgb,var(--accent) 15%,transparent);border-color:transparent}
+.workWish.saved svg{fill:currentColor}
+#app .otherWorks>.archiveLink,.worksFoot{margin:8px 0 4px 12px}
+.worksFoot{font-size:.8rem}
+.worksFoot .archiveLink{text-align:left;overflow-wrap:anywhere}
+@media(max-width:730px){
+ #app .authorTree .treeTools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+ #app .authorTree .treeTools :is(button,.select){min-width:0;width:100%;margin:0;min-height:43px;font-size:.83rem}
+ #app .treeTools .select:first-child:nth-last-child(5){grid-column:1/-1}
+ #app .archiveInfo{margin:10px 3px 12px;gap:7px}
+ #app .archiveInfo .archiveLink{min-height:42px}
+ #app .worksHead,.ownedHeading{padding-inline:6px}
+ #app .otherWork{padding-right:0;gap:4px}
+ #app .otherWork .branchGenre{display:none}
+ #app .workWish{height:44px;width:44px;min-width:44px;gap:0;font-size:0;padding:0}
+ .workWish svg{width:18px;height:18px}
+ #app .otherWorks>.archiveLink,.worksFoot{margin-left:5px}
+}
+@media(max-width:370px){
+ #app .authorTree .treeTools .completionToggle{white-space:normal}
+ #app .authorTree .treeTools{grid-template-columns:1fr}
+}
