@@ -1,0 +1,10 @@
+<dialog id="localLock" aria-labelledby="lockTitle">
+ <div class="dialog-top"><h2 id="lockTitle">Code PIN</h2><button class="tool" aria-label="Fermer le code PIN" id="cancelLock" data-icon="close"></button></div>
+ <p class="muted" id="lockPrompt"></p>
+ <form id="pinForm" autocomplete="off">
+  <label class="lockDigits"><input type="password" id="pinEntry" pattern="[0-9]{6}" inputmode="numeric" maxlength="6" aria-label="Code PIN à six chiffres" autocomplete="off" required><span id="pinMarks" aria-hidden="true"></span></label>
+  <div id="lockStatus" role="status"></div>
+  <button type="submit" class="primary" id="confirmPin">Valider</button>
+ </form>
+ <p class="muted localHelp" id="lockInfo">Le PIN verrouille l’ouverture dans ce navigateur uniquement. Il ne chiffre pas les données et ne remplace pas la connexion privée.</p>
+</dialog>

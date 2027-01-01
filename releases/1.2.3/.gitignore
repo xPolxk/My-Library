@@ -1,0 +1,3 @@
+dist/
+worker/index.js
+*.sqlite*

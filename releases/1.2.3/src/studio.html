@@ -1,0 +1,55 @@
+<div class="studioTabs" role="group" aria-label="Réglages de l’ambiance">
+ <button data-studio="colorsRC" aria-pressed="true">Couleurs</button>
+ <button data-studio="typeRC" aria-pressed="false">Police</button>
+ <button data-studio="glassRC" aria-pressed="false">Verre</button>
+ <button data-studio="wallRC" aria-pressed="false">Fonds</button>
+ <button data-studio="navRC" aria-pressed="false">Menu</button>
+</div>
+<section id="navRC" hidden>
+ <h3>Navigation</h3>
+ <div class="railChoices">
+  <button data-nav-choice="bottom"><i></i>En bas</button>
+  <button data-nav-choice="left"><i></i>À gauche</button>
+ </div>
+ <p class="muted">Ce choix reste sur cet appareil. <span class="railHint">Le bouton en haut de la barre latérale permet de la déplier ou de la réduire.</span></p>
+</section>
+<section id="typeRC" hidden>
+ <h3>Police de l’application</h3>
+ <div class="typeDemo"><strong>Les Misérables</strong><span>Victor Hugo</span></div>
+ <label class="rcSlider">Taille du texte <output id="textSizeOut"></output><input type="range" min="85" max="140" step="5" id="textSize" aria-label="Taille du texte"></label>
+ <button id="textTone" class="toneButton" aria-controls="toneEditor"><i id="textChip"></i><strong>Couleur du texte</strong><span id="toneRC"></span></button>
+ <p class="muted" id="contrastRC" role="status"></p>
+ <div class="studioFooter"><button class="secondary" id="naturalRC">Couleur automatique</button><button class="secondary" id="normalRC">Taille 100 %</button></div>
+</section>
+<section id="glassRC" hidden>
+ <h3>Effet de verre</h3>
+ <div class="glassModes">
+  <button data-material-choice="classic"><i></i>Classique</button>
+  <button data-material-choice="frost"><i></i>Verre dépoli</button>
+  <button data-material-choice="liquid"><i></i>Liquid Glass</button>
+ </div>
+ <div id="rcSliders">
+  <label class="rcSlider">Transparence <output id="clearRCOut"></output><input type="range" id="clearRC" aria-label="Transparence" min="5" max="85"></label>
+  <label class="rcSlider">Flou <output id="blurRCOut"></output><input type="range" id="blurRC" aria-label="Flou" min="0" max="36"></label>
+  <label class="rcSlider">Reflets <output id="shineRCOut"></output><input type="range" id="shineRC" aria-label="Reflets" min="0" max="65"></label>
+  <label class="rcSlider">Bordures <output id="edgeRCOut"></output><input type="range" id="edgeRC" aria-label="Bordures" min="0" max="75"></label>
+  <button id="glassDefaults" class="secondary">Réinitialiser cet effet</button>
+ </div>
+</section>
+<section id="toneEditor" hidden aria-labelledby="toneTitle">
+ <div class="toneHead"><h3 id="toneTitle"></h3><button id="pickScreen" hidden type="button" class="secondary" aria-label="Prélever une couleur à l’écran" title="Pipette">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m13 7 4-4a2.8 2.8 0 0 1 4 4l-4 4M10 5l9 9M12 7l-9 10-.5 4.5L7 21l10-9"/></svg>
+ </button></div>
+ <div id="toneField" aria-hidden="true"><i></i></div>
+ <label class="toneHue"><span>Teinte</span><input id="toneHue" type="range" min="0" max="360" aria-label="Teinte"></label>
+ <div class="toneChannels">
+  <label>Saturation <output id="satOut"></output><input type="range" id="toneSat" min="0" max="100" step="1"></label>
+  <label>Luminosité <output id="valOut"></output><input type="range" id="toneVal" min="0" max="100" step="1"></label>
+ </div>
+ <div class="toneRow">
+  <div id="tonePreview"><i></i><strong>Aperçu</strong></div>
+  <label class="toneCode"><i id="toneRaw"></i><input id="toneHex" aria-label="Code hexadécimal" maxlength="7" spellcheck="false" autocomplete="off" placeholder="#AA995A"></label>
+ </div>
+ <p class="muted" id="toneHelp"></p>
+ <div class="studioFooter"><button id="toneCancel" class="secondary">Annuler</button><button id="toneApply" class="primary">Appliquer</button></div>
+</section>

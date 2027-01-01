@@ -1,0 +1,94 @@
+/* One compact, touch-friendly colour editor for accents and type. */
+#themeMenu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#themeMenu button,#appearanceDialog .toneButton,#appearanceDialog .palette-choice{
+ display:flex;align-items:center;justify-content:center;gap:8px;
+ background:color-mix(in srgb,var(--bg) 67%,transparent);color:var(--ink);
+ border:1px solid var(--edge);border-radius:14px;min-height:48px;font-weight:600;
+ font-size:clamp(13px,.9rem,18px);padding:8px 4px;box-shadow:none
+}
+#themeMenu button svg{height:19px;width:19px}
+#themeMenu button[aria-pressed=true],#appearanceDialog :is(.palette-choice,.toneButton)[aria-pressed=true]{
+ border-color:var(--accent);box-shadow:inset 0 0 0 .4px var(--accent);
+ background:color-mix(in srgb,var(--accent) 13%,var(--panel))
+}
+#themeMenu button[aria-pressed=true] svg{color:var(--accent)}
+#appearanceDialog .palette-choice{min-height:54px}
+#appearanceDialog .palette-choice .sample{height:21px;width:21px;flex-shrink:0;border:1px solid #ffffff36}
+#appearanceDialog .toneButton{width:100%;padding:10px 14px;gap:12px;min-height:54px;text-align:left}
+.toneButton strong{flex:1}
+.toneButton i,.toneCode i,#tonePreview i{flex:none;width:26px;height:26px;box-shadow:inset 0 0 0 1px #8884;border-radius:50%}
+.toneButton span{color:var(--sub);font-size:.87rem;font-variant-numeric:tabular-nums}
+.toneButton #toneRC{max-width:48%}
+#appearanceDialog .toneHead,.toneHue,.toneRow,#tonePreview,.toneCode{display:flex;align-items:center;gap:10px}
+#appearanceDialog .toneHead{justify-content:space-between;margin:12px 0}
+#appearanceDialog .toneHead h3{margin:0}
+#pickScreen{width:44px;height:42px;padding:0;display:grid;place-items:center}
+#toneField{
+ position:relative;height:clamp(110px,23dvh,198px);border-radius:16px;touch-action:none;
+ background-image:linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,transparent);
+ box-shadow:inset 0 0 0 1px #8884;cursor:crosshair;user-select:none
+}
+#toneField i{position:absolute;transform:translate(-50%,-50%);pointer-events:none;width:21px;height:21px;border-radius:50%;border:3px solid white;box-shadow:0 1px 5px #0009,inset 0 0 0 1px #0003}
+.toneHue{margin:12px 0 4px;gap:14px;font-weight:600;font-size:.925rem}
+#toneEditor input[type=range]{width:100%;padding:0;min-width:0;margin:0;height:40px;cursor:pointer;accent-color:var(--accent);border:0}
+#toneEditor #toneHue{appearance:none;flex:1;background:linear-gradient(to right,red,#ff0,#0f0,#0ff,#00f,#f0f,red) center/100% 12px no-repeat;border-radius:30px}
+#toneHue::-webkit-slider-thumb{appearance:none;width:22px;height:22px;background:var(--tone-hue);border:3px solid #fff;box-shadow:0 1px 5px #0008;border-radius:50%}
+#toneHue::-moz-range-thumb{width:18px;height:18px;border:3px solid #fff;border-radius:50%;background:var(--tone-hue)}
+.toneChannels,.toneRow{display:grid;gap:18px;grid-template-columns:1fr 1fr}
+#toneEditor .toneChannels label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;min-width:0;font-size:.875rem;gap:0 4px;margin:0}
+.toneChannels output{color:var(--sub);font-variant-numeric:tabular-nums}
+#toneEditor .toneRow{margin:8px 0;gap:10px}
+#toneEditor .toneRow>*{border:1px solid var(--edge);margin:0;min-height:54px;border-radius:15px;justify-content:center;gap:8px;display:flex}
+#tonePreview i{width:18px;height:18px}
+#toneEditor .toneCode{background:var(--bg);cursor:text}
+#toneEditor .toneCode input{width:8ch;padding:0;border:none;color:var(--ink);background:none;font:600 16px/1.5 monospace;text-transform:uppercase;min-width:0;height:42px}
+#toneEditor .toneCode:focus-within{border-color:var(--accent)}
+#toneHelp{font-size:.875rem;line-height:1.45;margin:10px 0}
+#toneEditor .studioFooter button{min-height:48px}
+@media(max-width:465px){
+ #themeMenu button,#appearanceDialog .palette-choice{flex-direction:column;gap:5px;font-size:clamp(12px,3.55vw,15px)}
+ #appearanceDialog .toneButton{padding-inline:10px;gap:8px}
+ .toneChannels{gap:10px}
+ #appearanceDialog .studioTabs button{font-size:clamp(11px,3.25vw,14px)}
+ #toneEditor .toneCode i{width:18px;height:18px}
+}
+
+#dataPanel>.wide8+.wide8{margin-top:9px}
+#dataPanel :is(#storeInfo,#lastChecked7){margin-block:8px;line-height:1.45}
+#dataPanel #refreshData{width:100%;margin-top:4px}
+#dataPanel #lastChecked7{font-variant-numeric:tabular-nums}
+:is(#dataPanel,#installPanel,#appearanceDialog) :is(.dialog-top h2,.secondary,.muted,.optNote,.line8){min-width:0;overflow-wrap:anywhere}
+:is(#dataPanel,#installPanel,#appearanceDialog) button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+#wallRC .optSlab:has(button[hidden]):has(.optNote:empty){display:none}
+#wallRC .optNote:empty{display:none}
+#wallRC .wall-actions .secondary{min-height:44px;margin:0}
+#wallSyncRC .line8,#prefs8 .line8{min-height:44px;cursor:pointer}
+@media(max-width:540px){
+ :is(#dataPanel,#installPanel,#appearanceDialog){padding:16px;scroll-padding-block:16px}
+ :is(#dataPanel,#installPanel,#appearanceDialog) .dialog-top{margin-bottom:14px}
+ :is(#dataPanel,#installPanel,#appearanceDialog) .dialog-top .tool{width:44px;height:44px;flex-shrink:0}
+ :is(#dataPanel,#installPanel) .infoBox,#wallSyncRC{padding:12px}
+ #dataPanel .dialog-row>button{flex:1 1 9rem}
+ :is(#dataPanel,#installPanel) .secondary{min-height:44px;padding-inline:10px}
+ #appearanceDialog .studioTabs button{min-height:44px;padding-inline:2px}
+ #appearanceDialog .enhanceBox .optLine{gap:9px;padding:12px}
+ #wallRC .wall-actions{grid-template-columns:repeat(auto-fit,minmax(min(100%,6rem),1fr))}
+ #wallRC .wall-actions button{padding-inline:5px}
+ #wallRC .wp-tile>span:last-child{overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){
+ :is(#appearanceDialog,#dataPanel,#installPanel) :is(button,input),#appearanceDialog input.optSwitch::before{transition:none}
+}
+
+#snapList .releaseCopy{display:grid;gap:8px;padding:16px;border:1px solid var(--edge);border-radius:18px;background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.releaseCopy>strong{font-size:1.04rem}
+.releaseCopy>div>strong{font-size:.92rem;font-weight:500}
+.releaseActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:5px}
+.releaseActions .secondary{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;flex:1 1 auto;min-height:44px;margin:0}
+#backups8 .copyRow .secondary{min-height:44px}
+@media(max-width:465px){
+ #backups8{padding:16px}
+ #backups8 .copyRow{gap:9px;flex-wrap:wrap}
+ #backups8 .copyRow:not(.releaseCopy)>div{flex:1 1 144px}
+ #backups8 .releaseActions>*{flex-basis:100%}
+}

@@ -1,0 +1,50 @@
+/* Keep native dialog close, focus, Escape and form events synchronous.
+   The browser can retain the painted layer for the short exit only. */
+@media (prefers-reduced-motion:no-preference){
+ :root{--panel-ease:cubic-bezier(.2,.76,.24,1)}
+ dialog:not([open]),dialog:not([open])::backdrop{pointer-events:none}
+ @supports (transition-behavior:allow-discrete){
+  dialog,dialog::backdrop{
+   opacity:0;
+   transition-property:opacity,transform,display,overlay;
+   transition-duration:170ms;
+   transition-timing-function:cubic-bezier(.4,0,.68,.38);
+   transition-behavior:allow-discrete
+  }
+  dialog{position:fixed;inset:0;transform:translateY(9px) scale(.981)}
+  dialog[open],dialog[open]::backdrop{
+   opacity:1;transition-duration:260ms;transition-timing-function:var(--panel-ease)
+  }
+  dialog[open]{transform:none}
+  @starting-style{
+   dialog[open],dialog[open]::backdrop{opacity:0}
+   dialog[open]{transform:translateY(15px) scale(.968)}
+  }
+ }
+ @supports not (transition-behavior:allow-discrete){
+  dialog[open]{animation:openPanel 260ms var(--panel-ease) backwards}
+  dialog[open]::backdrop{animation:anchorIn 220ms ease-out backwards}
+  @keyframes openPanel{from{opacity:0;transform:translateY(15px) scale(.968)}}
+ }
+ /* Keep the width of the catalogue stable when a window hides the scrollbar. */
+ @media (min-width:681px) and (hover:hover){
+  html:has(body:is(.logged-in,.crossing)){scrollbar-gutter:stable}
+ }
+ .toast:not([hidden]),.railDim:not([hidden]){animation:anchorIn 170ms ease-out backwards}
+ #appearanceDialog[open] :is(#inkTools,#rcSliders,#foldOptions):not([hidden]),
+ #paperEditor[open] :is(#wpCropBox,#wpEffectBox):not([hidden]){
+  animation:anchorIn 205ms ease-out backwards
+ }
+ /* Only individual disclosures opt in. Expanding 90 authors costs no animations. */
+ @supports (interpolate-size:allow-keywords) and selector(details::details-content){
+  details[data-fold]::details-content{
+   interpolate-size:allow-keywords;overflow:clip;overflow-clip-margin:4px;
+   height:0;opacity:0;
+   transition:height 215ms var(--panel-ease),opacity 165ms ease,content-visibility 215ms allow-discrete
+  }
+  details[data-fold][open]::details-content{height:auto;opacity:1}
+ }
+ @supports not ((interpolate-size:allow-keywords) and selector(details::details-content)){
+  details[data-fold][open]>:not(summary){animation:anchorIn 200ms ease-out}
+ }
+}

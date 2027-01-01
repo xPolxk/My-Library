@@ -1,0 +1,99 @@
+[
+ {
+  "series": "Sword Art Online · Aincrad",
+  "author": "Reki Kawahara",
+  "edition": "Ototo",
+  "seriesSize": 2,
+  "aliases": "sao aincrad",
+  "volumes": [
+   [
+    "9782351808757",
+    "2014",
+    189,
+    "https://static.bdbase.fr/images/books/thumbs/77/couvertures/119477.webp",
+    43
+   ],
+   [
+    "9782351808764",
+    "2014",
+    189,
+    "https://static.bdbase.fr/images/books/thumbs/78/couvertures/119478.webp",
+    44
+   ]
+  ]
+ },
+ {
+  "series": "Sword Art Online · Progressive",
+  "author": "Reki Kawahara",
+  "edition": "Ototo",
+  "seriesSize": 7,
+  "aliases": "sao progressive kiseki himura",
+  "volumes": [
+   [
+    "9782351809242",
+    "2015",
+    190,
+    "https://scrin.is/cdn/covers/b8975f3f79c76bc4a8a484668f3f5896854d8b394865c1e50c9c596b0fcfa652_w480.webp",
+    47
+   ],
+   [
+    "9782351809259",
+    "2015",
+    178,
+    "https://scrin.is/cdn/covers/9e00fd2c0704d787dc26bcfb99fd20e92906c20f99bf7cd54431cb3c6599011b_w480.webp",
+    45
+   ],
+   [
+    "9782351809532",
+    "2015",
+    178,
+    "https://scrin.is/cdn/covers/f28cc523de26e4f1ec46aae5b8908ae03654ddd047155a434e4b8f6e5183817b_w480.webp",
+    48
+   ],
+   [
+    "9782351809761",
+    "2016",
+    190,
+    "https://scrin.is/cdn/covers/8d43450fed0cacb68b85cc8744641189dfe30c4e8e8964a64c50358502aeac88_w480.webp",
+    49
+   ],
+   [
+    "9782377170036",
+    "2017",
+    192,
+    "https://scrin.is/cdn/covers/e1d7e32b10ea8204688b7b92789eb509fef4b407b4c224d0663e4b74a77da68d_w480.webp",
+    50
+   ],
+   [
+    "9782377170784",
+    "2017",
+    176,
+    "https://scrin.is/cdn/covers/4ade12282c1e9182f0bcc27b2cdbdfaf44b45a6645eee374d871b2e850879fb8_w480.webp",
+    51
+   ],
+   [
+    "9782377171699",
+    "2019",
+    192,
+    "https://scrin.is/cdn/covers/616acb43db6fd85336163ea0b4f20363ffb4c534b49d807771870b35b3bfbedb_w480.webp",
+    52
+   ]
+  ]
+ },
+ {
+  "series": "Dragon Ball Super",
+  "author": "Akira Toriyama et Toyotarō",
+  "edition": "Glénat",
+  "seriesSize": 0,
+  "aliases": "dbs doragon boru super",
+  "volumes": [
+   [
+    "9782344019887",
+    "2017",
+    192,
+    "https://static.bdbase.fr/images/books/webp/thumbs/68/couvertures/42168.webp",
+    46
+   ]
+  ]
+ }
+]

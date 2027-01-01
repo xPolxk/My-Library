@@ -1,0 +1,164 @@
+/* A quiet author index in the active palette. */
+#app .authorTree{padding:clamp(10px,1.7vw,22px);border-radius:24px}
+#app .authorRow{margin:0;border-bottom:1px solid var(--edge);content-visibility:auto;contain-intrinsic-size:auto 69px}
+#app .authorRow:last-child{border-bottom:0}
+#app .authorRow summary{gap:16px;padding:13px 15px;min-height:68px;flex-wrap:nowrap}
+#app .authorRow summary strong{font:500 1.28rem/1.26 Georgia,serif;letter-spacing:-.02em;flex:1}
+#app .authorRow[open]{background:color-mix(in srgb,var(--accent) 9%,transparent);border-radius:19px;border-color:transparent;margin:6px 0}
+#app .authorRow[open] summary{background:none}
+#app .authorRow .authorTotal{margin:0;width:auto;font-size:.81rem;font-variant-numeric:tabular-nums;color:var(--sub)}
+#app .authorRow .treeArrow{width:8px;height:8px;transform:rotate(45deg);border-width:0 1.6px 1.6px 0;color:var(--sub);transition:transform .2s ease}
+#app .authorRow[open] .treeArrow{transform:rotate(225deg)}
+.authorMonogram{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);background:color-mix(in srgb,var(--accent) 8%,transparent);font:500 1rem Georgia,serif;letter-spacing:-.065em;color:var(--accent)}
+.authorRow[open] .authorMonogram{color:var(--accent-ink);background:var(--accent);box-shadow:inset 0 1px 2px #fff3,0 3px 12px #0001}
+#app .branchBooks{margin:0 15px 0 35px;padding:0 0 10px 24px;position:relative}
+.branchBooks:before{content:'';position:absolute;inset:2px auto 28px 0;width:1px;background:linear-gradient(var(--accent),transparent);opacity:.45}
+#app .treeBook{gap:13px;padding:10px 14px;min-height:46px;color:var(--ink);font-weight:450}
+.branchTitle{flex:1}
+.branchGlyph{display:grid;place-items:center;color:var(--accent);flex:none}
+.branchGlyph svg{width:19px;height:19px;stroke-width:1.55}
+.branchGenre{color:var(--sub);font-size:.77rem;max-width:35%;text-align:right}
+.treeTop h2{font-size:1.72rem}
+#app .treeTools :is(button,select){border-radius:15px}
+#app .treeTools button:hover,.sourceChoice button:hover,.discoverTools button:hover{border-color:var(--accent)}
+/* Position is local. The backdrop remains readable even with a very clear material. */
+#appearanceDialog .studioTabs{grid-template-columns:1.3fr repeat(4,1fr)}
+.railChoices{display:flex;gap:12px}
+.railChoices button{flex:1;display:grid;gap:10px;background:transparent;color:var(--ink);font-size:.9rem;font-weight:600;border:1px solid var(--edge);border-radius:17px;padding:10px 10px 15px}
+.railChoices button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.railChoices i{display:block;height:95px;border-radius:10px;background:linear-gradient(125deg,color-mix(in srgb,var(--accent) 27%,var(--panel)),var(--bg));position:relative}
+.railChoices i:before,.railChoices i:after{content:'';position:absolute;border-radius:8px}
+.railChoices i:before{inset:17% 15% 34%;background:repeating-linear-gradient(180deg,var(--panel),var(--panel) 12px,transparent 12px,transparent 17px)}
+.railChoices i:after{inset:auto 25% 10%;height:13%;background:var(--accent)}
+.railChoices [data-nav-choice=left] i:after{inset:12% auto 12% 9%;width:14%;height:auto}
+.railChoices [data-nav-choice=left] i:before{inset:17% 12% 13% 29%}
+#navRC p,.localHelp{font-size:.86rem;line-height:1.55;margin-top:14px}
+#nav .railToggle,#nav .railLock,.railDim[hidden],#removePin[hidden],.discoverTools [hidden]{display:none}
+body[data-nav=left]{--rail:70px;--rail-inset:18px;--rail-frame:0px;--rail-top:0px}
+body[data-nav=left].home-rim{--rail-frame:var(--hx);--rail-top:var(--hy)}
+body[data-nav=left].wideRail{--rail:225px}
+body[data-nav=left] #app{padding-left:calc(var(--rail) + var(--rail-inset));transition:padding .25s var(--ease)}
+body[data-nav=left] #nav{
+ top:calc(var(--rail-top) + 108px);bottom:auto;left:calc(var(--rail-frame) + var(--rail-inset));right:auto;
+ width:var(--rail);max-height:calc(100dvh - 2*var(--rail-top) - 134px);padding:10px;height:auto;
+ border-radius:25px;z-index:7;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;
+ gap:6px;transform:none;transition:width .25s var(--ease);overflow-y:auto;overflow-x:hidden;scrollbar-width:none;
+ background:color-mix(in srgb,var(--panel) max(62%,var(--rc-opacity)),transparent);
+ border:1px solid color-mix(in srgb,var(--rc-rim) var(--rc-edge),transparent);
+ backdrop-filter:blur(var(--rc-blur)) saturate(145%);-webkit-backdrop-filter:blur(var(--rc-blur)) saturate(145%);
+ box-shadow:inset 0 1px rgb(255 255 255 / var(--rc-shine)),0 10px 35px #18121d13;
+}
+body[data-nav=left] #nav :is(.nav-shape,.bubble){display:none}
+body[data-nav=left] #nav :is(.nav-btn,.railToggle){
+ display:flex;align-items:center;justify-content:flex-start;gap:13px;flex:none;
+ border-radius:14px;min-height:46px;padding:0 0 0 13px;background:transparent;color:var(--ink);
+ overflow:hidden;opacity:1;white-space:nowrap;transition:background .16s ease;
+}
+body[data-nav=left] #nav .railToggle{color:var(--accent);margin-bottom:7px;position:relative}
+body[data-nav=left] #nav .railToggle .nav-label{font:600 1.14rem Georgia,serif;letter-spacing:-.035em}
+body[data-nav=left] #nav .railLock{margin-top:9px;color:var(--sub)}
+body[data-nav=left] #nav .nav-btn[data-tab=owned]:before,body[data-nav=left] #nav .railLock:before{content:'';position:absolute;left:18px;right:18px;transform:translateY(-31px);border-top:1px solid var(--edge)}
+body[data-nav=left] #nav :is(.nav-btn,.railToggle):hover{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+body[data-nav=left] #nav .nav-btn[aria-selected=true]{background:var(--accent);color:var(--accent-ink)}
+body[data-nav=left] #nav :is(.nav-label,.nav-icon){opacity:1;transform:none;color:inherit;flex:none}
+body[data-nav=left] #nav .nav-label{font-size:min(.94rem,18px);font-weight:580;transition:opacity .15s ease}
+body[data-nav=left] #nav:not(.expanded) .nav-label{visibility:hidden;opacity:0}
+body[data-nav=left] #nav svg{width:21px;height:21px;flex:none}
+body[data-nav=left] #app main{padding-bottom:60px}
+.railDim{position:fixed;inset:0;background:#0d0a1935;z-index:6}
+body[data-nav=left] #app .filters{row-gap:11px}
+body[data-nav=left] #app .pills{display:none}
+body[data-nav=left] #app #filter7{display:block;max-width:100%;margin:0}
+body[data-nav=left] #app .filters #sort7{margin-left:auto}
+@media(min-width:1450px){body[data-nav=left] #app .pills{display:flex}body[data-nav=left] #app #filter7{display:none}}
+@media(max-width:980px){
+ body[data-nav=left] #app{padding-left:86px}
+ body[data-nav=left] #nav.expanded{--rc-opacity:92%}
+}
+@media(max-width:760px){
+ body[data-nav=left]{--rail:49px;--rail-inset:6px}
+ body[data-nav=left] #app{padding-left:54px}
+ body[data-nav=left] #app main{padding-inline:10px}
+ body[data-nav=left] #nav{top:calc(var(--rail-top) + 79px);padding:4px;gap:4px;border-radius:18px;max-height:calc(100dvh - var(--rail-top)*2 - 95px)}
+ body[data-nav=left] #nav :is(.nav-btn,.railToggle){padding-left:9px;min-height:43px;border-radius:13px}
+ body[data-nav=left] #nav .nav-btn[data-tab=owned]:before,body[data-nav=left] #nav .railLock:before{left:10px;right:10px;transform:translateY(-28px)}
+ #app .authorRow summary{gap:10px;padding:10px 9px;min-height:60px}
+ #app .authorRow summary strong{font-size:1.12rem}
+ #app .authorRow .authorTotal{font-size:.72rem}
+ .authorMonogram{width:34px;height:34px;font-size:.87rem}
+ #app .branchBooks{margin:0 5px 0 24px;padding-left:9px}
+ #app .treeBook{gap:9px;padding:10px 6px}
+ .branchGenre{display:none}
+ #app .treeTop h2{font-size:1.42rem}
+}
+@media(max-width:430px){
+ #appearanceDialog .studioTabs{gap:1px}
+ #appearanceDialog .studioTabs button{padding-inline:0;font-size:clamp(10px,3vw,12px)}
+ body[data-nav=left] #app .views8 button[data-view=tree] svg{display:none}
+ body[data-nav=left] #app .treeTools{width:100%}
+ body[data-nav=left] #app .treeTools .select{width:100%}
+ body[data-nav=left] #app .authorRow summary{gap:7px}
+ body[data-nav=left] #app .authorRow .authorTotal{font-size:.69rem}
+ body[data-nav=left] #app .authorMonogram{width:28px;height:28px;font-size:.72rem}
+ body[data-nav=left] #app .book{gap:10px;padding:12px}
+ body[data-nav=left] #app .book .cover{width:54px}
+ body[data-nav=left] #app .bookgrid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-height:560px){
+ body[data-nav=left] #nav{top:calc(var(--rail-top) + 60px);max-height:calc(100dvh - var(--rail-top)*2 - 67px)}
+}
+/* Selection controls */
+.discoveryPanel,.sourceChoice,.discoverTools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.discoveryPanel{margin-bottom:18px;justify-content:space-between}
+.sourceChoice{border-radius:18px;gap:4px;padding:4px}
+.sourceChoice,.discoverTools button,.discoverTools select{
+ background-color:color-mix(in srgb,var(--panel) max(40%,var(--rc-opacity)),transparent);
+ border:1px solid var(--edge);backdrop-filter:blur(var(--rc-blur));-webkit-backdrop-filter:blur(var(--rc-blur));color:var(--ink)
+}
+.sourceChoice button,.discoverTools .select,.discoverTools button{min-height:39px;font-size:.86rem;border-radius:14px;width:auto;padding:7px 12px;margin:0}
+.discoverTools .select{padding-right:34px}
+.sourceChoice button{background:transparent;color:var(--ink);border:1px solid transparent}
+.sourceChoice button[aria-pressed=true]{color:var(--accent-ink);background:var(--accent)}
+.recommendInfo{flex-basis:100%;font-size:.83rem;color:var(--sub);line-height:1.5}
+.recommendInfo summary{cursor:pointer;width:fit-content;padding:6px 0}
+.recommendInfo p{max-width:72ch;margin-bottom:8px}
+#app .filters.onlyFeed:has(.views8:only-child){display:flex;justify-content:flex-end}
+.reasonRC,.pgSource{font-size:.95rem;line-height:1.5;margin:16px 0;color:var(--ink)}
+.pgSource{display:block;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){
+ .sourceChoice,.discoverTools{width:100%;gap:3px}
+ .sourceChoice button,.discoverTools :is(button,.select){padding-inline:6px;font-size:clamp(11px,3vw,14px);flex:auto}
+ .discoverTools .select{padding-right:26px;min-width:0;flex:1;max-width:100%}
+ #app .filters.onlyFeed #sort7{grid-column:1/-1}
+}
+/* Entry and PIN */
+#login.validating .digit{filter:drop-shadow(0 0 4px color-mix(in srgb,var(--accent) 42%,transparent))}
+#login.validating .boxFill{fill:color-mix(in srgb,var(--accent) 25%,var(--tint))}
+#login.validating .verify:after{content:'';position:absolute;inset:2px 0;pointer-events:none;border-radius:26px;animation:pinGlint 1.1s .38s both linear;background:linear-gradient(105deg,transparent 40%,#fff2 50%,transparent 60%);background-size:280% 100%}
+@keyframes pinGlint{0%{background-position:100% 0;opacity:0}40%{opacity:1}100%{background-position:0 0;opacity:0}}
+#localLock{width:min(450px,calc(100vw - 24px))}
+#localLock p{line-height:1.45}
+.lockSettings{padding:2px 0 10px}
+.lockSettings h3{margin-bottom:5px}
+#lockStatus{color:var(--ink);font-size:.88rem;margin:10px 0}
+.lockDigits{position:relative;display:block;margin:20px auto 12px}
+#pinEntry{position:absolute;inset:0;width:100%;height:100%;opacity:.01;cursor:text;font-size:18px;color:transparent;caret-color:transparent}
+#pinMarks{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;pointer-events:none}
+#pinMarks i{aspect-ratio:4/5;border-radius:12px;border:1px solid var(--edge);background:color-mix(in srgb,var(--panel) 65%,transparent);display:grid;place-items:center}
+#pinMarks .filled:after{content:'';background:var(--ink);border-radius:50%;width:24%;aspect-ratio:1}
+#pinMarks .filled{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 15%,transparent)}
+.lockDigits:focus-within #pinMarks .cursor{outline:2px solid var(--accent)}
+@media(prefers-reduced-motion:reduce){#login.validating .verify:after{display:none}body[data-nav=left] #app,body[data-nav=left] #nav{transition:none}}
+
+@media(min-width:761px){
+ body[data-nav=left] #app .filters #filter7{width:auto;max-width:215px;padding:8px 34px 8px 13px;border-radius:20px;min-height:42px}
+ body[data-nav=left] #app .bookgrid{grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr))}
+ body[data-nav=left] #app .filters.byAuthor #filter7{flex:0 1 auto}
+}
+@media(min-width:761px) and (max-width:980px){
+ body[data-nav=left].wideRail #app{padding-left:238px}
+ body[data-nav=left].wideRail #app main{padding-inline:16px}
+}
+#app .authorRow summary strong{min-width:0}
+.authorBatch .seeMore{margin-bottom:4px}
+#app .discoveryPanel button{overflow-wrap:anywhere;white-space:normal}
